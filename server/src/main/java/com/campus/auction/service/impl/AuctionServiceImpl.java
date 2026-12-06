@@ -41,10 +41,10 @@ public class AuctionServiceImpl implements AuctionService {
     private final JsonUtil jsonUtil;
 
     @Override
-    public Map<String, Object> pageList(int page, int size, Long categoryId, Long schoolId) {
-        // 1. 分类过滤：类别字段在 t_item.category_id 上，t_auction 没有该列。
-        //    先查出该类目下的 itemId，再作为拍卖分页的 in 条件，
-        //    这样 total 也是筛选后的数量，分页不会错。
+    public Map<String, Object> pageList(int page, int size, Long categoryId, Long schoolId, String keyword) {
+        // 1. 分类 + 关键词过滤：这两个字段都在 t_item 上，t_auction 没有。
+        //    先查出符合条件的 itemId，再作为拍卖分页的 in 条件，
+        //    这样 total 也是筛选后的数量，分页不会错。两者合并为一次查询。
         LambdaQueryWrapper<Auction> wrapper = new LambdaQueryWrapper<Auction>()
                 .eq(Auction::getStatus, Auction.STATUS_ONGOING)
                 .orderByAsc(Auction::getEndTime);
@@ -55,11 +55,16 @@ public class AuctionServiceImpl implements AuctionService {
             wrapper.eq(Auction::getSchoolId, schoolId);
         }
 
-        if (categoryId != null) {
-            List<Long> itemIds = itemMapper.selectList(
-                            new LambdaQueryWrapper<Item>()
-                                    .select(Item::getId)
-                                    .eq(Item::getCategoryId, categoryId))
+        boolean hasCategory = categoryId != null;
+        String kw = keyword == null ? "" : keyword.trim();
+        boolean hasKeyword = !kw.isEmpty();
+        if (hasCategory || hasKeyword) {
+            LambdaQueryWrapper<Item> itemQuery = new LambdaQueryWrapper<Item>()
+                    .select(Item::getId)
+                    .eq(hasCategory, Item::getCategoryId, categoryId)
+                    // 标题模糊匹配；kw 已 trim，空串不参与过滤
+                    .like(hasKeyword, Item::getTitle, kw);
+            List<Long> itemIds = itemMapper.selectList(itemQuery)
                     .stream().map(Item::getId).toList();
             if (itemIds.isEmpty()) {
                 return Map.of("list", List.of(), "total", 0L);

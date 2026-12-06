@@ -286,6 +286,7 @@ public class BidServiceImpl implements BidService {
                             .title(item != null ? item.getTitle() : null)
                             .coverImage(images.isEmpty() ? null : images.get(0))
                             .myPrice(r.getPrice())
+                            .bidTime(TimeUtil.str(r.getBidTime()))
                             .myStatus(r.getStatus())
                             .currentPrice(a.getCurrentPrice())
                             .bidCount(a.getBidCount())

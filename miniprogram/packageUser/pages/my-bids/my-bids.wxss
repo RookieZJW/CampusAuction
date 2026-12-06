@@ -1,10 +1,89 @@
-.bid-card {
+/* 我的出价 · 状态时间线：左侧轴线 + 右侧出价卡片 */
+
+.timeline {
+  padding: 24rpx 24rpx 40rpx;
+}
+
+.tl-item {
   display: flex;
+  align-items: stretch;
+}
+
+/* ---- 左侧轴线：圆点 + 竖线 ---- */
+.tl-rail {
+  width: 44rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 34rpx;
+}
+
+.tl-point {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: var(--border);
+  border: 3rpx solid var(--card-bg);
+  box-shadow: 0 0 0 2rpx var(--border);
+  flex-shrink: 0;
+}
+
+.tl-point.leading { background: var(--primary); box-shadow: 0 0 0 2rpx var(--primary); }
+.tl-point.outbid  { background: var(--danger); box-shadow: 0 0 0 2rpx var(--danger); }
+.tl-point.winning { background: var(--warning); box-shadow: 0 0 0 2rpx var(--warning); }
+
+.tl-line {
+  flex: 1;
+  width: 2rpx;
+  background: var(--border);
+  margin-top: 8rpx;
+}
+
+/* 最后一个节点不显示竖线 */
+.tl-item:last-child .tl-line {
+  background: transparent;
+}
+
+/* ---- 右侧卡片 ---- */
+.tl-card {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 20rpx;
+  padding: 20rpx 22rpx;
+}
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.tl-point-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tl-point-label.leading { color: var(--primary); }
+.tl-point-label.outbid  { color: var(--danger); }
+.tl-point-label.winning { color: var(--warning); }
+
+.tl-time {
+  font-size: 22rpx;
+  color: var(--text-hint);
+  font-family: var(--font-num);
+}
+
+.tl-body {
+  display: flex;
+  align-items: stretch;
 }
 
 .cover {
-  width: 160rpx;
-  height: 160rpx;
+  width: 140rpx;
+  height: 140rpx;
   border-radius: 8rpx;
   background: var(--bg-deep);
   border: 1rpx solid var(--border);
@@ -72,4 +151,30 @@
 .bid-count {
   font-size: 22rpx;
   color: var(--text-hint);
+}
+
+/* ---- 卡片底部：加价提醒 / 倒计时 / 详情入口 ---- */
+.tl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx dashed var(--border);
+}
+
+.gap-tip {
+  font-size: 22rpx;
+  color: var(--danger);
+}
+
+.countdown-tip {
+  font-size: 22rpx;
+  color: var(--text-hint);
+}
+
+.go-detail {
+  font-size: 22rpx;
+  color: var(--primary);
+  flex-shrink: 0;
 }

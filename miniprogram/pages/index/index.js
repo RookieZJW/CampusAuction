@@ -15,7 +15,10 @@ Page({
     loading: false,
     noMore: false,
     today: '',
-    schoolLabel: '同校面交'
+    schoolLabel: '同校面交',
+    // 搜索：keyword 是实际生效的过滤词，searchInput 是输入框里的即时值（防抖用）
+    keyword: '',
+    searchInput: ''
   },
 
   onLoad() {
@@ -125,10 +128,11 @@ Page({
     }
     this.setData({ loading: true })
 
-    const { page, size, activeCategory } = this.data
+    const { page, size, activeCategory, keyword } = this.data
     return request({
       url: `/api/v1/auctions?page=${page}&size=${size}` +
-           (activeCategory ? `&categoryId=${activeCategory}` : ''),
+           (activeCategory ? `&categoryId=${activeCategory}` : '') +
+           (keyword ? `&keyword=${encodeURIComponent(keyword)}` : ''),
       method: 'GET'
       // 不设 needAuth:false：已登录时带 token，后端按本校过滤；游客无 token 看全部
     }).then((data) => {
@@ -194,6 +198,39 @@ Page({
     return `${m}分${s}秒`
   },
 
+  // ---------- 搜索 ----------
+  /** 输入即搜（防抖 350ms）：空白词等同清空 */
+  onSearchInput(e) {
+    const value = e.detail.value || ''
+    this.setData({ searchInput: value })
+    clearTimeout(this._searchTimer)
+    this._searchTimer = setTimeout(() => {
+      this.applySearch(value.trim())
+    }, 350)
+  },
+
+  /** 点搜索键 / 回车立即生效 */
+  onSearchConfirm(e) {
+    clearTimeout(this._searchTimer)
+    this.applySearch((e.detail.value || '').trim())
+  },
+
+  /** 清空按钮：恢复全部 */
+  onClearSearch() {
+    clearTimeout(this._searchTimer)
+    this.setData({ searchInput: '' })
+    this.applySearch('')
+  },
+
+  /** 应用关键词：重置分页后重新拉取（与分类筛选叠加，互不覆盖） */
+  applySearch(keyword) {
+    if (keyword === this.data.keyword) {
+      return
+    }
+    this.setData({ keyword, page: 1, noMore: false, auctionList: [] })
+    this.loadAuctions()
+  },
+
   onCategoryTap(e) {
     const id = Number(e.currentTarget.dataset.id)
     this.setData({ activeCategory: id, page: 1, noMore: false, auctionList: [] })
@@ -212,6 +249,9 @@ Page({
     }
     if (this._catRetryTimer) {
       clearTimeout(this._catRetryTimer)
+    }
+    if (this._searchTimer) {
+      clearTimeout(this._searchTimer)
     }
   }
 })

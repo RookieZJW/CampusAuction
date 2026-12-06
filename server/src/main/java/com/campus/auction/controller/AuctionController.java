@@ -35,11 +35,12 @@ public class AuctionController {
     public Result<Map<String, Object>> list(@RequestParam(defaultValue = "1") int page,
                                             @RequestParam(defaultValue = "10") int size,
                                             @RequestParam(required = false) Long categoryId,
+                                            @RequestParam(required = false) String keyword,
                                             HttpServletRequest request) {
         // 可选登录：游客 schoolId=null 看全部；已认证用户只看本校
         String openid = authInterceptor.optionalOpenid(request);
         Long schoolId = schoolService.schoolIdOfOpenid(openid);
-        return Result.ok(auctionService.pageList(page, size, categoryId, schoolId));
+        return Result.ok(auctionService.pageList(page, size, categoryId, schoolId, keyword));
     }
 
     @Operation(summary = "拍卖详情", description = "拍品信息 + 出价记录")

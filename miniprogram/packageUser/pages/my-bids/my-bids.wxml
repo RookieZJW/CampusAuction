@@ -4,18 +4,43 @@
     还没有出过价\n去拍场逛逛吧
   </view>
   <block wx:else>
-    <view class="card bid-card" wx:for="{{list}}" wx:key="auctionId"
-          bindtap="onBidTap" data-id="{{item.auctionId}}">
-      <image class="cover" src="{{item.coverImage || '/images/placeholder.png'}}" mode="aspectFill" />
-      <view class="info">
-        <view class="title">{{item.title}}</view>
-        <view class="price-row">
-          <text>我的出价 <text class="my-price">¥{{item.myPriceYuan}}</text></text>
-          <text class="status-tag {{item.myStatusClass}}">{{item.myStatusText}}</text>
+    <view class="timeline">
+      <view class="tl-item" wx:for="{{list}}" wx:key="auctionId"
+            bindtap="onBidTap" data-id="{{item.auctionId}}">
+        <!-- 轴线：左侧圆点 + 竖线 -->
+        <view class="tl-rail">
+          <view class="tl-point {{item.myStatusClass}}"></view>
+          <view class="tl-line"></view>
         </view>
-        <view class="current-row">
-          <text>当前价 <text class="price">¥{{item.currentPriceYuan}}</text></text>
-          <text class="bid-count">{{item.auctionStatusText}}</text>
+
+        <!-- 节点内容 -->
+        <view class="card tl-card">
+          <view class="tl-head">
+            <view class="tl-point-label {{item.myStatusClass}}">{{item.pointText}}</view>
+            <text class="tl-time">{{item.bidTimeText}}</text>
+          </view>
+
+          <view class="tl-body">
+            <image class="cover" src="{{item.coverImage || '/images/placeholder.png'}}" mode="aspectFill" />
+            <view class="info">
+              <view class="title">{{item.title}}</view>
+              <view class="price-row">
+                <text>我的出价 <text class="my-price">¥{{item.myPriceYuan}}</text></text>
+                <text class="status-tag {{item.myStatusClass}}">{{item.myStatusText}}</text>
+              </view>
+              <view class="current-row">
+                <text>当前价 <text class="price">¥{{item.currentPriceYuan}}</text></text>
+                <text class="bid-count">{{item.auctionStatusText}}</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="tl-foot">
+            <text wx:if="{{item.hasGap}}" class="gap-tip">已被人加价 ¥{{item.gapYuan}}，快去补价</text>
+            <text wx:elif="{{item.countdownText}}" class="countdown-tip">⏱ {{item.countdownText}}</text>
+            <text wx:else class="countdown-tip">{{item.bidCount}} 次出价</text>
+            <text class="go-detail">查看详情 ›</text>
+          </view>
         </view>
       </view>
     </view>

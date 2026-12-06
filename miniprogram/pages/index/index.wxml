@@ -17,6 +17,17 @@
     </view>
   </view>
 
+  <!-- 搜索框：像写在便签上的一行字，输入即搜（与分类筛选叠加） -->
+  <view class="search-bar">
+    <view class="search-box">
+      <text class="search-icon">⌕</text>
+      <input class="search-input" type="text" value="{{searchInput}}"
+             placeholder="搜拍品，比如「考研」「单车」" confirm-type="search"
+             bindinput="onSearchInput" bindconfirm="onSearchConfirm" />
+      <view wx:if="{{searchInput}}" class="search-clear" bindtap="onClearSearch">×</view>
+    </view>
+  </view>
+
   <!-- 分类横滑条：纸条式的筛选签
        内层必须用 .category-inner 包一层 inline-flex：真机上 scroll-view 内部是独立渲染容器，
        直接把 inline-block 子项放进去会被按 flex item 压缩/裁切，导致只剩「全部」 -->

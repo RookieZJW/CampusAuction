@@ -105,6 +105,47 @@
   color: var(--text-hint);
 }
 
+/* ---- 搜索框：夹在公告栏与分类之间的便签条 ---- */
+.search-bar {
+  padding: 16rpx 24rpx 4rpx;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  padding: 0 22rpx;
+  background: var(--card-bg);
+  border: 1rpx solid var(--border);
+  border-radius: 40rpx;
+}
+
+.search-icon {
+  font-size: 36rpx;
+  line-height: 1;
+  color: var(--text-hint);
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  font-size: 26rpx;
+  color: var(--text);
+}
+
+.search-clear {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 40rpx;
+  text-align: center;
+  font-size: 34rpx;
+  color: var(--text-hint);
+  flex-shrink: 0;
+}
+
 /* ---- 分类：纸条筛选签 ----
    注意：真机 scroll-view 内部是独立渲染容器，不能只靠 scroll-view 上的
    white-space:nowrap + 子项 inline-block —— 新版基础库会把横向内容按 flex 处理，

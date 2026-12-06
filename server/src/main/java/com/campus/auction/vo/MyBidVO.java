@@ -21,6 +21,9 @@ public class MyBidVO {
     /** 我的出价金额（分） */
     private Integer myPrice;
 
+    /** 本次出价时间（供时间线展示） */
+    private String bidTime;
+
     /** 我的出价状态：LEADING领先 OUTBID被超越 WINNING中标 */
     private String myStatus;
 
