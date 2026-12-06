@@ -110,7 +110,7 @@ for (uid, op, nick, real, sno, phone, sid, st, credit, bal, days) in user_defs:
     created = ago(days=days)
     auth_time = ago(days=days - 1) if st == "APPROVED" else None
     card = "/images/placeholder.png" if st == "APPROVED" else None
-    user_rows.append((uid, op, nick, "/images/placeholder.png", phone, sid, st,
+    user_rows.append((uid, op, nick, "/images/avatar-default.png", phone, sid, st,
                       real if st == "APPROVED" else None,
                       sno if st == "APPROVED" else None,
                       card, auth_time, credit, bal, 0, created, created))
@@ -401,7 +401,7 @@ insert("t_credit_log", ["id", "user_id", "change_value", "reason", "ref_id", "cr
 add("-- END OF SEED")
 add("")
 
-with open(OUT, "w", encoding="utf-8") as f:
+with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     f.write("\n".join(lines))
 
 print("SQL written:", OUT)

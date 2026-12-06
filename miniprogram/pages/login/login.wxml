@@ -1,29 +1,37 @@
 <view class="login-mask" bindtap="onMaskTap">
   <view class="login-sheet" catchtap="onSheetTap">
-    <!-- 票头 -->
+    <!-- 票头：浅纸色 + 墨蓝印章，避免大面积深色压过来 -->
     <view class="sheet-head">
-      <view class="head-brand">
-        <view class="brand-stamp">拍</view>
-        <view class="head-titles">
-          <view class="brand-title">校园拍场</view>
-          <view class="brand-en">CAMPUS AUCTION · 闲置流转</view>
+      <view class="head-top">
+        <view class="head-brand">
+          <view class="brand-stamp">拍</view>
+          <view class="head-titles">
+            <view class="brand-title">校园拍场</view>
+            <view class="brand-en">CAMPUS AUCTION</view>
+          </view>
         </view>
+        <view class="sheet-close" bindtap="onClose" aria-label="关闭">×</view>
       </view>
-      <view class="brand-slogan">填好资料，同学才好认出你</view>
-      <view class="sheet-close" bindtap="onClose" aria-label="关闭">×</view>
+      <view class="brand-slogan">闲置流转，从认识彼此开始</view>
+      <view class="head-note">
+        <view class="note-dot"></view>
+        <text>校园通行证</text>
+        <text class="note-sep">·</text>
+        <text>一次填写，长期有效</text>
+      </view>
     </view>
 
     <!-- 登记表主体 -->
     <view class="register-body">
-      <!-- 头像 -->
+      <!-- 默认头像：统一灰色人形剪影，不再使用绿色占位图 -->
       <view class="avatar-row">
         <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-          <image class="avatar-img" src="{{avatarDisplay || '/images/placeholder.png'}}" mode="aspectFill" />
+          <image class="avatar-img" src="{{avatarDisplay || '/images/avatar-default.png'}}" mode="aspectFill" />
           <view class="avatar-cam">✎</view>
         </button>
         <view class="avatar-tip">
           <view class="tip-title">你的头像</view>
-          <view class="tip-desc">点一下换张照片</view>
+          <view class="tip-desc">{{avatarDisplay ? '点击可重新选择' : '暂不设置也没关系'}}</view>
         </view>
       </view>
 
@@ -33,9 +41,11 @@
           <text class="field-no">01</text>
           <text class="field-label">昵称</text>
         </view>
-        <input class="field-input" type="nickname" placeholder="填个同学认得出的名字"
-               value="{{nickname}}" maxlength="32"
-               bindinput="onNicknameInput" bindblur="onNicknameBlur" />
+        <view class="input-wrap">
+          <input class="field-input" type="nickname" placeholder="填个同学认得出的名字"
+                 value="{{nickname}}" maxlength="32"
+                 bindinput="onNicknameInput" bindblur="onNicknameBlur" />
+        </view>
       </view>
 
       <!-- 02 手机号 -->
@@ -56,7 +66,10 @@
 
     <!-- 登录 -->
     <view class="submit-area">
-      <button class="btn-login" bindtap="onLogin" loading="{{loading}}" disabled="{{loading}}">登 录</button>
+      <button class="btn-login" bindtap="onLogin" loading="{{loading}}" disabled="{{loading}}">
+        <text>{{loading ? '登录中' : '登 录'}}</text>
+        <text wx:if="{{!loading}}" class="login-arrow">→</text>
+      </button>
       <view class="agreement-row">
         <view class="checkbox {{agreed ? 'checked' : ''}}" bindtap="onToggleAgree">
           <view wx:if="{{agreed}}" class="checkbox-mark">✓</view>
@@ -72,7 +85,7 @@
   </view>
 </view>
 
-<!-- 微信隐私保护指引授权弹窗：用户主动同意，不默认勾选，不同意也可关闭登录卡片继续逛 -->
+<!-- 隐私保护指引授权弹窗：层级高于登录遮罩 -->
 <view class="privacy-mask" wx:if="{{showPrivacy}}">
   <view class="privacy-panel">
     <view class="privacy-title">先看一下隐私说明</view>

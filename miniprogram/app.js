@@ -16,7 +16,7 @@ App({
 
   /** 从本地缓存恢复 token 与用户信息，并做一次服务端校验 */
   restoreLogin() {
-    const userInfo = wx.getStorageSync('userInfo')
+    const userInfo = this.normalizeUser(wx.getStorageSync('userInfo'))
     if (!userInfo || !userInfo.token) {
       // 本地无登录态：校验已完成（无账号），标记就绪
       this.globalData.loginReady = true
@@ -58,10 +58,19 @@ App({
     })
   },
 
+  /** 兼容旧版本缓存的绿色 placeholder，统一换成灰色默认头像 */
+  normalizeUser(info) {
+    if (info && info.avatar === '/images/placeholder.png') {
+      return Object.assign({}, info, { avatar: '/images/avatar-default.png' })
+    }
+    return info
+  },
+
   /** 登录成功后由 login 页调用，统一入口写入 */
   setLogin(data) {
-    this.globalData.userInfo = data
-    wx.setStorageSync('userInfo', data)
+    const normalized = this.normalizeUser(data)
+    this.globalData.userInfo = normalized
+    wx.setStorageSync('userInfo', normalized)
   },
 
   /** 退出登录 */

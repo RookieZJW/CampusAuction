@@ -16,7 +16,7 @@
   <view class="card">
     <view class="section-label">头像</view>
     <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-      <image class="avatar-img" src="{{avatarDisplay || '/images/placeholder.png'}}" mode="aspectFill" />
+      <image class="avatar-img" src="{{avatarDisplay || '/images/avatar-default.png'}}" mode="aspectFill" />
       <view class="avatar-hint">点一下换头像</view>
     </button>
     <view class="field-hint" wx:if="{{uploading}}">正在上传…</view>

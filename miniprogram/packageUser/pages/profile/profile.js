@@ -70,7 +70,9 @@ Page({
       authTime: local.authTime || ''
     })
     request({ url: '/api/v1/users/profile', method: 'GET' }).then((p) => {
-      const serverAvatar = p.avatar || ''
+      const serverAvatar = p.avatar === '/images/placeholder.png'
+        ? '/images/avatar-default.png'
+        : (p.avatar || '')
       const httpAvatar = avatarUtil.isRemoteHttp(serverAvatar)
       const authStatus = p.authStatus || localStatus
       this.setData({

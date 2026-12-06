@@ -7,7 +7,7 @@
     </view>
     <view class="id-main">
       <block wx:if="{{userInfo}}">
-        <image class="avatar" src="{{userInfo.avatar || '/images/placeholder.png'}}" mode="aspectFill" />
+        <image class="avatar" src="{{userInfo.avatar || '/images/avatar-default.png'}}" mode="aspectFill" />
         <view class="user-info">
           <view class="nickname">{{userInfo.nickname}}</view>
           <view wx:if="{{userInfo.phone}}" class="user-phone">{{userInfo.phone}}</view>
