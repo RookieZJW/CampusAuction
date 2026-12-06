@@ -2,9 +2,12 @@
 //
 // 背景：后端历史上用 LocalDateTime.toString() 输出 ISO 格式，例如
 //   "2026-11-17T04:02:34"   （带 T；秒为 0 时会省略成 "2026-11-17T04:02"）
-// 而部分老代码按 "yyyy-MM-dd HH:mm:ss" 假设，直接 .replace(/-/g, '/') 会拼出
-//   "2026/11/17T04:02:34" → Invalid Date → getTime() = NaN → 倒计时误显示「已结束」。
-// 这里统一收口，兼容带 T / 带空格 / 带毫秒 / 带时区 / 省略秒等所有形态。
+// 也有按 "yyyy-MM-dd HH:mm:ss" 输出的字段。
+//
+// iOS 兼容：iOS 的 new Date("yyyy-MM-dd HH:mm:ss") 不保证可用，开发者工具也会
+// 提示只支持 "yyyy/MM/dd" 等形态。这里不再调用字符串版 new Date，
+// 改为正则拆出年月日时分秒后，用数值型 new Date(y, m-1, d, h, min, s) 构造，
+// iOS / Android / 开发者工具行为一致，也不再触发编译警告。
 
 /**
  * 把后端返回的时间转成毫秒时间戳；无法解析时返回 NaN。
@@ -21,24 +24,36 @@ function parseServerTime(value) {
 
   const raw = String(value).trim()
 
-  // 1) ISO 8601（带 T）：现代 WebView 原生支持，不带时区的部分按本地时间解释
-  const native = new Date(raw).getTime()
-  if (!isNaN(native)) {
-    return native
-  }
-
-  // 2) 兜底：老格式 "yyyy-MM-dd HH:mm:ss" 在 iOS 上是 Invalid Date，
-  //    需归一成 "yyyy/MM/dd HH:mm:ss"；顺带处理 T、毫秒、省略秒
-  let s = raw
+  // 统一成易解析形态：T 转空格、去掉毫秒、去掉尾部时区标记
+  const s = raw
     .replace('T', ' ')
     .replace(/\.\d+/, '')
-    .replace(/(Z|[+-]\d{2}:?\d{2})$/, '')
-    .replace(/-/g, '/')
-  if (/^\d{4}\/\d{1,2}\/\d{1,2} \d{1,2}:\d{2}$/.test(s)) {
-    s += ':00'
+    .replace(/\s*(Z|[+-]\d{2}:?\d{2})$/, '')
+
+  // 支持 yyyy-MM-dd / yyyy/MM/dd 与可选的 HH:mm[:ss]
+  const m = s.match(
+    /^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/
+  )
+  if (!m) {
+    return NaN
   }
-  const fallback = new Date(s).getTime()
-  return isNaN(fallback) ? NaN : fallback
+
+  const year = Number(m[1])
+  const month = Number(m[2]) - 1
+  const day = Number(m[3])
+  const hour = m[4] === undefined ? 0 : Number(m[4])
+  const minute = m[5] === undefined ? 0 : Number(m[5])
+  const second = m[6] === undefined ? 0 : Number(m[6])
+
+  const date = new Date(year, month, day, hour, minute, second)
+  // 数值型 Date 会自动进位（如 13 月滚到下一年），这里反向校验防止脏数据被静默接受
+  if (isNaN(date.getTime()) ||
+      date.getFullYear() !== year ||
+      date.getMonth() !== month ||
+      date.getDate() !== day) {
+    return NaN
+  }
+  return date.getTime()
 }
 
 /**
