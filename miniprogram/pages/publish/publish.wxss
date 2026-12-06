@@ -187,10 +187,44 @@
   color: var(--primary-deep);
 }
 
+/* 估价依据三栏：把「凭什么这个价」拆开讲 */
+.ai-basis {
+  display: flex;
+  margin-top: 16rpx;
+  padding: 14rpx 0;
+  border-top: 1rpx dashed var(--primary-soft);
+  border-bottom: 1rpx dashed var(--primary-soft);
+}
+
+.basis-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.basis-k {
+  font-size: var(--fs-label);
+  color: var(--text-hint);
+  letter-spacing: 1rpx;
+}
+
+.basis-v {
+  margin-top: 6rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--primary-deep);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .ai-suggest-reason {
   font-size: var(--fs-caption);
   color: var(--text-secondary);
-  margin-top: 10rpx;
+  margin-top: 12rpx;
   line-height: 1.6;
 }
 
@@ -229,4 +263,13 @@
   background: var(--card-bg);
   border-top: 1rpx solid var(--border);
   box-shadow: 0 -4rpx 18rpx rgba(39, 51, 62, 0.05);
+}
+
+/* 拍照引导：像学长在旁边提醒一句 */
+.photo-tip {
+  margin-top: 14rpx;
+  font-size: var(--fs-caption);
+  color: var(--text-hint);
+  line-height: 1.6;
+  padding-left: 4rpx;
 }

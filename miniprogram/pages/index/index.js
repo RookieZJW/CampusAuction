@@ -13,6 +13,8 @@ Page({
     page: 1,
     size: 10,
     loading: false,
+    // 首屏骨架：仅「列表为空且正在加载」时为 true，翻页加载不显示骨架避免列表抖动
+    firstLoading: false,
     noMore: false,
     today: '',
     schoolLabel: '同校面交',
@@ -126,7 +128,9 @@ Page({
     if (this.data.loading) {
       return Promise.resolve()
     }
-    this.setData({ loading: true })
+    // 首屏（page=1 且当前无列表）显示骨架；翻页/加载更多不显示，避免列表抖动
+    const isFirst = this.data.page === 1 && this.data.auctionList.length === 0
+    this.setData({ loading: true, firstLoading: isFirst })
 
     const { page, size, activeCategory, keyword } = this.data
     return request({
@@ -151,7 +155,7 @@ Page({
       // 后端未启动或接口未实现时给出可读提示
       wx.showToast({ title: err.msg || '列表加载失败', icon: 'none' })
     }).finally(() => {
-      this.setData({ loading: false })
+      this.setData({ loading: false, firstLoading: false })
     })
   },
 

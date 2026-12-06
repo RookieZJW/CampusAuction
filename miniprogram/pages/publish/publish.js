@@ -271,6 +271,9 @@ Page({
           maxYuan: (data.maxPrice / 100).toFixed(data.maxPrice % 100 ? 2 : 0),
           source: data.source,
           reason: data.reason,
+          // 估价依据：用当前选中的分类与成色呈现（纯前端展示，不改后端契约）
+          basisCategory: this.data.categoryNames[this.data.categoryIndex] || '其他',
+          basisCondition: this.data.condition,
           applied: false
         }
       })

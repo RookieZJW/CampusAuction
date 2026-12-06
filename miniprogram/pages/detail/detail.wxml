@@ -17,7 +17,7 @@
       <text class="price-no">LIVE / {{detail.id}}</text>
     </view>
     <view class="price-row">
-      <view class="current-price">
+      <view class="current-price {{pricePulse ? 'price-pulse' : ''}} {{pricePop ? 'price-pop' : ''}}">
         <text class="price-label">当前价</text>
         <text class="price">¥{{currentPriceYuan}}</text>
       </view>

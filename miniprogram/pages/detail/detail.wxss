@@ -311,3 +311,27 @@
   color: var(--text-hint);
   margin-bottom: 24rpx;
 }
+
+/* ---- 轻量出价动效 ---- */
+/* 自己出价成功：数字弹跳一下，克制不花哨 */
+.price-pop .price {
+  animation: pricePop 0.55s ease-out;
+}
+
+@keyframes pricePop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.16); color: var(--primary); }
+  100% { transform: scale(1); }
+}
+
+/* 轮询发现别人加价：当前价卡片红色脉冲一次 */
+.price-pulse {
+  animation: pricePulse 0.7s ease-out;
+  border-radius: 8rpx;
+}
+
+@keyframes pricePulse {
+  0%   { background: transparent; }
+  30%  { background: var(--danger-light); }
+  100% { background: transparent; }
+}

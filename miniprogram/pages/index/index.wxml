@@ -47,10 +47,26 @@
   </scroll-view>
 
   <!-- 拍卖列表 -->
-  <view wx:if="{{loading}}" class="empty">正在翻公告板…</view>
-  <view wx:elif="{{auctionList.length === 0}}" class="empty">
-    <view>公告板上还空着</view>
-    <view class="empty-sub">去「发布」贴上第一件闲置吧</view>
+  <!-- 首屏骨架：三张灰色占位卡，比一行「正在翻公告板」更像在加载 -->
+  <block wx:if="{{firstLoading}}">
+    <view class="list-head section-head">正在进行的拍品</view>
+    <view class="card skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="sk-cover sk-blink"></view>
+      <view class="sk-info">
+        <view class="sk-line sk-title sk-blink"></view>
+        <view class="sk-line sk-short sk-blink"></view>
+        <view class="sk-line sk-price sk-blink"></view>
+      </view>
+    </view>
+  </block>
+  <!-- 空态：带一张便签插画感的图标，指引去发布 -->
+  <view wx:elif="{{!loading && auctionList.length === 0}}" class="empty-state">
+    <view class="empty-note">
+      <view class="empty-pin"></view>
+      <view class="empty-ico">✎</view>
+      <view class="empty-title">公告板上还空着</view>
+      <view class="empty-desc">去「发布」贴上第一件闲置，或下拉刷新试试</view>
+    </view>
   </view>
   <block wx:else>
     <view class="list-head section-head">正在进行的拍品</view>
@@ -77,6 +93,7 @@
         </view>
       </view>
     </view>
-    <view wx:if="{{noMore}}" class="list-end">— 翻到底了 —</view>
+    <view wx:if="{{loading && !firstLoading}}" class="list-loading">正在翻下一页…</view>
+    <view wx:elif="{{noMore}}" class="list-end">— 翻到底了 —</view>
   </block>
 </view>

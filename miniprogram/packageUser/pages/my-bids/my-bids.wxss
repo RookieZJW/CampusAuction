@@ -178,3 +178,13 @@
   color: var(--primary);
   flex-shrink: 0;
 }
+
+/* 中标节点：克制的金色光晕，让高光时刻被看见但不喧宾夺主 */
+.tl-point.winning {
+  animation: winGlow 1.8s ease-in-out 2;
+}
+
+@keyframes winGlow {
+  0%, 100% { box-shadow: 0 0 0 2rpx var(--warning); }
+  50%      { box-shadow: 0 0 0 7rpx rgba(147,102,46,0.35); }
+}

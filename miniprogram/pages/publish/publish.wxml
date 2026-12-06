@@ -48,6 +48,7 @@
         </view>
         <view class="image-add" wx:if="{{images.length < 3}}" bindtap="onChooseImage">+</view>
       </view>
+      <view class="photo-tip">拍一张实物正面，再把瑕疵拍清楚——描述越实在，越容易成交</view>
     </view>
   </view>
 
@@ -61,6 +62,21 @@
           {{suggest.source === 'AI' ? 'AI 估价' : '智能估价'}}
         </view>
         <view class="ai-suggest-range">¥{{suggest.minYuan}} ~ ¥{{suggest.maxYuan}}</view>
+      </view>
+      <!-- 估价依据：三栏拆开讲清楚「凭什么这个价」 -->
+      <view class="ai-basis">
+        <view class="basis-item">
+          <text class="basis-k">参考分类</text>
+          <text class="basis-v">{{suggest.basisCategory}}</text>
+        </view>
+        <view class="basis-item">
+          <text class="basis-k">物品成色</text>
+          <text class="basis-v">{{suggest.basisCondition}}</text>
+        </view>
+        <view class="basis-item">
+          <text class="basis-k">建议起拍</text>
+          <text class="basis-v">¥{{suggest.minYuan}}</text>
+        </view>
       </view>
       <view class="ai-suggest-reason">{{suggest.reason}}</view>
       <view class="ai-suggest-actions" wx:if="{{!suggest.applied}}">

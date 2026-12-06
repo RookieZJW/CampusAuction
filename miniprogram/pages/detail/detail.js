@@ -32,7 +32,17 @@ Page({
     bidYuan: '',
     quickBids: [],
     bidding: false,
-    extendedTip: false
+    extendedTip: false,
+    // 轻量动效标志：价格跳动时脉冲提示，自己出价成功时数字弹跳
+    pricePulse: false,
+    pricePop: false
+  },
+
+  /** 触发一次性动效 class，600ms 后自动移除（定时器在 onUnload 统一清理） */
+  flashClass(key) {
+    this.setData({ [key]: true })
+    clearTimeout(this['_' + key + 'Timer'])
+    this['_' + key + 'Timer'] = setTimeout(() => this.setData({ [key]: false }), 700)
   },
 
   onLoad(options) {
@@ -168,6 +178,7 @@ Page({
         })
         if (priceChanged) {
           wx.vibrateShort({ type: 'light' })
+          this.flashClass('pricePulse')
         }
       }).catch(() => { /* 轮询失败静默，下轮重试 */ })
     }, 3000)
@@ -288,6 +299,7 @@ Page({
         extendedTip: !!data.extended
       })
       wx.vibrateShort({ type: 'medium' })
+      this.flashClass('pricePop')
       wx.showToast({ title: data.extended ? '出价成功，拍卖已延时' : '出价成功，您已领先', icon: 'none' })
       this.loadDetail() // 重新拉取出价记录
     }).catch((e) => {
@@ -303,5 +315,7 @@ Page({
       clearInterval(this._timer)
     }
     this.stopLivePolling()
+    clearTimeout(this._pricePopTimer)
+    clearTimeout(this._pricePulseTimer)
   }
 })
