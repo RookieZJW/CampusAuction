@@ -53,10 +53,10 @@ SELECT @seller, 1, 3, '演示：宿舍小台灯（护眼款）',
 WHERE NOT EXISTS (SELECT 1 FROM (SELECT title FROM t_item WHERE title = '演示：宿舍小台灯（护眼款）') x);
 
 INSERT INTO t_item (seller_id, school_id, category_id, title, description, images, `condition`, status)
-SELECT @seller, 1, 4, '演示：二手折叠自行车',
+SELECT @seller, 1, 4, '演示：二手折叠自行车（校园单车）',
        '校园代步神器，车况良好，可当场试骑。',
        JSON_ARRAY('/uploads/demo-bike.jpg'), '八成新', 'ON_SALE'
-WHERE NOT EXISTS (SELECT 1 FROM (SELECT title FROM t_item WHERE title = '演示：二手折叠自行车') x);
+WHERE NOT EXISTS (SELECT 1 FROM (SELECT title FROM t_item WHERE title = '演示：二手折叠自行车（校园单车）') x);
 
 INSERT INTO t_item (seller_id, school_id, category_id, title, description, images, `condition`, status)
 SELECT @seller, 1, 5, '演示：学院纪念卫衣（L码）',
@@ -99,7 +99,7 @@ INSERT INTO t_auction (item_id, seller_id, school_id, start_price, `increment`, 
 SELECT i.id, @seller, 1, 8000, 500, NULL, 1000, 120,
        NOW(), DATE_ADD(NOW(), INTERVAL 2 HOUR), DATE_ADD(NOW(), INTERVAL 2 HOUR), 0,
        8000, NULL, 0, 'ONGOING', 0
-FROM t_item i WHERE i.title = '演示：二手折叠自行车'
+FROM t_item i WHERE i.title = '演示：二手折叠自行车（校园单车）'
   AND NOT EXISTS (SELECT 1 FROM (SELECT a.item_id FROM t_auction a WHERE a.item_id = i.id) x);
 
 INSERT INTO t_auction (item_id, seller_id, school_id, start_price, `increment`, buyout_price, deposit,
