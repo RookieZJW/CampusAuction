@@ -15,8 +15,9 @@
 const USE_LAN_IP = true
 
 // 当前电脑的局域网 IP（换网络环境后需重新查 ipconfig 更新）
-// 2026-11-24 实测：旧值 192.168.3.228 已失效，当前 WLAN 可达地址为 192.168.0.151
-const LAN_IP = '192.168.0.151'
+// 2026-12-06 实测：换了 WiFi，网段从 192.168.0.x 变为 10.228.62.x；
+// 旧值 192.168.0.151 已失效（TCP 测不通，真机报 ERR_CONNECTION_TIMED_OUT），当前可达地址为 10.228.62.133
+const LAN_IP = '10.228.62.133'
 
 const HOST = USE_LAN_IP ? 'http://' + LAN_IP + ':8080' : 'http://localhost:8080'
 
