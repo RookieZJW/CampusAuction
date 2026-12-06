@@ -42,7 +42,13 @@ sql/*.dump
 dump.rdb
 
 # ---- 上传文件（运行时产物）----
-server/uploads/
+# 注意：generated/ 下是答辩演示用的拍品实拍图，必须入库；其余用户上传文件忽略
+server/uploads/*
+!server/uploads/generated/
+!server/uploads/generated/*.jpg
+
+# ---- 数据库备份（含真实数据，不入库）----
+backup/
 
 # ---- 浏览器自动化临时产物 ----
 .playwright-cli/
